@@ -10,6 +10,9 @@ processes:
       executable: ../migrieren
       command: server
       parameters: ["-config file:.config/server.yaml"]
+    environment:
+      # Skip the race detector's one-second exit delay on each test restart.
+      GORACE: atexit_sleep_ms=0
     timeout: 5
     wait: 1
     host: 127.0.0.1
