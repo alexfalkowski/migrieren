@@ -26,8 +26,8 @@ Then('I should receive an invalid argument migration from HTTP') do
 end
 
 Then('I should receive a timed out migration from HTTP') do
-  expect(@response).to(
-    be_a(RestClient::Exceptions::ReadTimeout).or(be_a(Timeout::Error))
+  expect(@response).to be_a(Timeout::Error).or(
+    have_attributes(cause: be_a(Net::ReadTimeout))
   )
 end
 
