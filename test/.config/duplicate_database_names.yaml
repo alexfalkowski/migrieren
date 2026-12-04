@@ -23,6 +23,7 @@ telemetry:
   tracer:
     kind: otlp
     endpoint: http://localhost:4318/v1/traces
+    export_timeout: 1s
 transport:
   http:
     address: tcp://:11000
