@@ -31,7 +31,7 @@ flag. Consider a public force or repair RPC only at the owner's request for a
 dedicated design covering safeguards, auditability, documentation, and tests.
 
 [Status contract](../../../api/migrieren/v1/service.proto) ·
-[Operator guidance](../../../README.md)
+[Operator guidance](../../api.md#-migration-status)
 
 ## Service and CLI boundary
 
@@ -42,4 +42,4 @@ on these transports. The upstream `golang-migrate` CLI covers local one-shot
 execution, including deploy jobs. Revisit a Migrieren batch or client
 subcommand only if the owner asks for a second entry point.
 
-[CLI wiring](../../../main.go) · [Service usage](../../../README.md)
+[CLI wiring](../../../main.go) · [Service usage](../../api.md)
