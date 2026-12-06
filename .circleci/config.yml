@@ -224,6 +224,10 @@ jobs:
           name: make login
           command: echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
       - run: make platform=amd64 release-docker
+      - persist_to_workspace:
+          root: /tmp/workspace
+          paths:
+            - release-version.txt.amd64-pushed
     resource_class: large
   release-docker-arm64:
     executor: go
@@ -238,6 +242,10 @@ jobs:
           name: make login
           command: echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
       - run: make platform=arm64 release-docker
+      - persist_to_workspace:
+          root: /tmp/workspace
+          paths:
+            - release-version.txt.arm64-pushed
     resource_class: arm.large
   manifest-docker:
     executor: go
