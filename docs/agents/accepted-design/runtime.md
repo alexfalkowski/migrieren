@@ -35,4 +35,4 @@ entries and healthy gRPC health.
 
 [Probe registration](../../../internal/health/health.go) ·
 [Feature configuration](../../../test/.config/server.yaml) ·
-[Operator guidance](../../../README.md)
+[Operator guidance](../../operations.md#-health-and-observability)
