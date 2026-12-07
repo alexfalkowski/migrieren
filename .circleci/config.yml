@@ -104,7 +104,7 @@ jobs:
           path: test/reports
       - store_artifacts:
           path: test/reports
-      - run: make coverage-workspace-stage partition=http
+      - run: make cov-stage partition=http
       - persist_to_workspace:
           root: /tmp/migrieren-reports
           paths:
@@ -121,7 +121,7 @@ jobs:
           path: test/reports
       - store_artifacts:
           path: test/reports
-      - run: make coverage-workspace-stage partition=grpc
+      - run: make cov-stage partition=grpc
       - persist_to_workspace:
           root: /tmp/migrieren-reports
           paths:
@@ -137,11 +137,6 @@ jobs:
           path: test/reports
       - store_artifacts:
           path: test/reports
-      - run: make coverage-workspace-stage partition=benchmarks
-      - persist_to_workspace:
-          root: /tmp/migrieren-reports
-          paths:
-            - benchmarks
     resource_class: arm.large
   coverage:
     executor: go
@@ -150,7 +145,7 @@ jobs:
       - checkout-submodules
       - attach_workspace:
           at: /tmp/migrieren-reports
-      - run: make coverage-workspace-restore
+      - run: make cov-restore
       - run: make coverage
       - store_test_results:
           path: test/reports

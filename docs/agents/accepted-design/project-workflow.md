@@ -4,9 +4,8 @@ Part of the [accepted-design index](../accepted-design.md).
 
 ## Feature testing and the GitHub fixture
 
-Ruby/Cucumber is the primary automated coverage for service behavior. Assess
-coverage through those scenarios when deciding whether package-local Go tests
-are needed.
+Ruby/Cucumber is Migrieren's primary automated coverage for service behavior.
+[Shared testing standards](../../../bin/skills/testing-standards/SKILL.md)
 
 The regular HTTP and gRPC feature scenarios exercise the `github://` source
 driver against the shared remote fixture. Keep that coverage in the default
@@ -16,6 +15,19 @@ upstream behavior changes when there is current evidence.
 [Feature suite](../../../test/features) ·
 [Feature configuration](../../../test/.config/server.yaml) ·
 [GitHub source setup](../../../scripts/github-source)
+
+## CI coverage
+
+The HTTP and gRPC feature jobs stage raw Go coverage profiles in the `http`
+and `grpc` partitions of the CircleCI workspace. After both feature jobs
+and the benchmark job succeed, the coverage job restores those profiles, runs
+`make coverage`, and sends the merged report to Codecov.
+
+Benchmarks run against the release binary, which has no coverage
+instrumentation. Each feature and benchmark job stores its own test reports.
+
+[CircleCI coverage workflow](../../../.circleci/config.yml) ·
+[Shared coverage workspace targets](../../../bin/README.md#-stage-partitioned-go-coverage-in-ci)
 
 ## CI auxiliary services
 
@@ -36,11 +48,10 @@ side effects, or a rollback or reproducibility incident.
 
 ## Dependency changes
 
-Use the repository's Make targets to update dependencies and the shared
-`review-pr` workflow to prepare review PRs. That workflow stages all local
-changes before committing, including dependency files produced by the Make
-targets. Raise a reliability finding when there is evidence of dependency
-drift that this workflow failed to capture.
+The repository's Make targets own dependency updates. The shared review PR
+workflow captures the resulting dependency files in the review commit. Raise a
+reliability finding when there is evidence of drift that this workflow failed
+to capture.
 
 [Repository Makefile](../../../Makefile) ·
 [Shared review PR workflow](../../../bin/skills/review-pr/SKILL.md)
