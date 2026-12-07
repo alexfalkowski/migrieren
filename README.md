@@ -223,8 +223,8 @@ github://[user:personal-access-token@]owner/repository[/path][#ref]
   GitHub's default branch is used.
 
 The migration directory is listed when the source opens. Keep the token in a
-local or CI secret; `make features` generates the ignored source file before
-running the feature suite.
+local or CI secret. Run `make github-source` before `make features` to prepare
+the remote fixture. CircleCI runs this setup before the HTTP and gRPC lanes.
 
 ### 🐘 Postgres URL options
 

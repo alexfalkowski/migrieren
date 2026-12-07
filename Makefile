@@ -1,4 +1,5 @@
 include bin/build/make/help.mak
+COVERAGE_WORKSPACE := /tmp/migrieren-reports
 include bin/build/make/grpc.mak
 include bin/build/make/git.mak
 include bin/build/make/claude.mak
@@ -15,11 +16,3 @@ features-http:
 # Run gRPC- and configuration-tagged Cucumber features.
 features-grpc:
 	@$(MAKE) features tags="@grpc or @config"
-
-# Stage coverage profiles in an isolated CircleCI workspace partition (partition=http|grpc|benchmarks).
-coverage-workspace-stage:
-	@./scripts/coverage-workspace stage "$(partition)"
-
-# Restore staged CircleCI coverage profiles to test/reports for merging.
-coverage-workspace-restore:
-	@./scripts/coverage-workspace restore
