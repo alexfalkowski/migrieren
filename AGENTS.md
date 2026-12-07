@@ -16,8 +16,9 @@ for submodule bootstrap and Make conventions. If Go reports inconsistent
 vendoring or you change Go dependencies, run `make dep`. It refreshes
 `vendor/` and installs the Ruby gems under `test/`.
 
-The [development guide](README.md#-quick-start) covers startup with the checked-in
-config. `make features` builds with the `features` tag used by
+The [quick start](README.md#-quick-start) covers startup with the checked-in
+config. The [development guide](docs/development.md) covers local test setup.
+`make features` builds with the `features` tag used by
 [main_test.go](main_test.go). Use `make -C test lint` for feature-harness Ruby
 linting.
 
@@ -32,7 +33,7 @@ linting.
   shared by the [gRPC](internal/api/v1/transport/grpc) and
   [HTTP RPC](internal/api/v1/transport/http) transports. Migration failures
   attach request metadata via `meta.WithAttributes`.
-  [Transport error mapping](README.md#-error-mapping)
+  [Transport error mapping](docs/api.md#-error-mapping)
 - [internal/migrate](internal/migrate) runs migrations through
   `golang-migrate/v4` and captures migration output in its
   [in-memory logger](internal/migrate/telemetry/logger/logger.go).
@@ -59,7 +60,7 @@ linting.
   [Nonnative](test/nonnative.yml) starts the server and proxies Postgres
   from `localhost:5433` to the backing database on `localhost:5432`.
   The default [feature suite](test/features) includes the remote GitHub
-  migration fixture. [Fixture setup](README.md#-github-migration-sources)
+  migration fixture. [Fixture setup](docs/development.md#-github-migration-fixture)
 - Follow the shared Go and Ruby documentation conventions. The feature
   harness's supported helper API lives in [test/lib](test/lib). Describe
   route mappings and required local services in its RDoc when callers need

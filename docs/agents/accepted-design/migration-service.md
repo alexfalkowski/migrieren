@@ -31,7 +31,7 @@ flag. Consider a public force or repair RPC only at the owner's request for a
 dedicated design covering safeguards, auditability, documentation, and tests.
 
 [Status contract](../../../api/migrieren/v1/service.proto) ·
-[Operator guidance](../../../README.md)
+[Operator guidance](../../api.md#-migration-status)
 
 ## Service and CLI boundary
 
