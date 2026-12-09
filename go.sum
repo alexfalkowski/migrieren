@@ -22,8 +22,8 @@ github.com/aead/cmac v0.0.0-20160719120800-7af84192f0b1 h1:+JkXLHME8vLJafGhOH4ao
 github.com/aead/cmac v0.0.0-20160719120800-7af84192f0b1/go.mod h1:nuudZmJhzWtx2212z+pkuy7B6nkBqa+xwNXZHL1j8cg=
 github.com/alexfalkowski/go-health/v2 v2.45.0 h1:8uL+wAgt3A1cVA1ykZaV9fONQoqjcftqGYiLrJJ+fP8=
 github.com/alexfalkowski/go-health/v2 v2.45.0/go.mod h1:kRgp01Wkn58nAAiOeb8GZwDBenhr+0/GVzeigexJOUk=
-github.com/alexfalkowski/go-service/v3 v3.41.0 h1:OywHv4GoHB2lLBfWXZI5nferR43Qhgxcr8W+MvydEWA=
-github.com/alexfalkowski/go-service/v3 v3.41.0/go.mod h1:Ox5xSu0BISv9ruOq3msjplWX5FODHdkypVAw1Oq99KQ=
+github.com/alexfalkowski/go-service/v3 v3.42.0 h1:MNwzrMcK/2l9kcRoUO0GccBtnPZI2QCHyGBYODgUlQg=
+github.com/alexfalkowski/go-service/v3 v3.42.0/go.mod h1:Ox5xSu0BISv9ruOq3msjplWX5FODHdkypVAw1Oq99KQ=
 github.com/alexfalkowski/go-signal/v2 v2.2.0 h1:Gs6IkmH7MHjkAJJys33Ij65sT+cQSO5KfH6oPsNDBkk=
 github.com/alexfalkowski/go-signal/v2 v2.2.0/go.mod h1:RzBK9R1MKW2V8rZbvhLc4Gc3Xu98TqQAK3iyBdPMM3k=
 github.com/alexfalkowski/go-sync v1.40.0 h1:zK3szdVQrw+eXMRREzPRKvUtNnZFEroSaZLvpRje5So=
