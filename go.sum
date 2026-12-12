@@ -22,8 +22,8 @@ github.com/aead/cmac v0.0.0-20160719120800-7af84192f0b1 h1:+JkXLHME8vLJafGhOH4ao
 github.com/aead/cmac v0.0.0-20160719120800-7af84192f0b1/go.mod h1:nuudZmJhzWtx2212z+pkuy7B6nkBqa+xwNXZHL1j8cg=
 github.com/alexfalkowski/go-health/v2 v2.45.0 h1:8uL+wAgt3A1cVA1ykZaV9fONQoqjcftqGYiLrJJ+fP8=
 github.com/alexfalkowski/go-health/v2 v2.45.0/go.mod h1:kRgp01Wkn58nAAiOeb8GZwDBenhr+0/GVzeigexJOUk=
-github.com/alexfalkowski/go-service/v3 v3.47.0 h1:Yd44w6nucPjoXI4sBwHVS10KUsjx3KS1IRsg6SVHwIo=
-github.com/alexfalkowski/go-service/v3 v3.47.0/go.mod h1:WdtbupEJPQ7uQAsnEujsDUhWp2O3quGdWCT3zKn29CE=
+github.com/alexfalkowski/go-service/v3 v3.48.0 h1:Qr+xdJXr2AsN3dHinz+yJpW//T9HDnPCzmPm/c1GUJM=
+github.com/alexfalkowski/go-service/v3 v3.48.0/go.mod h1:GrftETvn8zxV/hwTTGo2WIW+c7L9M4OwzaFT7fhLe68=
 github.com/alexfalkowski/go-signal/v2 v2.2.0 h1:Gs6IkmH7MHjkAJJys33Ij65sT+cQSO5KfH6oPsNDBkk=
 github.com/alexfalkowski/go-signal/v2 v2.2.0/go.mod h1:RzBK9R1MKW2V8rZbvhLc4Gc3Xu98TqQAK3iyBdPMM3k=
 github.com/alexfalkowski/go-sync v1.40.0 h1:zK3szdVQrw+eXMRREzPRKvUtNnZFEroSaZLvpRje5So=
@@ -82,6 +82,8 @@ github.com/docker/go-units v0.5.0 h1:69rxXcBk27SvSaaxTtLh/8llcHD8vYHT7WSdRZ/jvr4
 github.com/docker/go-units v0.5.0/go.mod h1:fgPhTUdO+D/Jk86RDLlptpiXQzgHJF7gydDDbaIK4Dk=
 github.com/ebitengine/purego v0.11.3 h1:OB+JLpdm7ioymhyA+6s5kbb/uOuYycAgL8NNTFc5MLg=
 github.com/ebitengine/purego v0.11.3/go.mod h1:DCHPP08djqhNSoTfImcnHYQRZmd0qhakvrozqaEYhGQ=
+github.com/evanw/esbuild v0.28.2 h1:A2uETn4jrQTcXaT/shwTDTYBxDjl7fV7nXmUrJxfA2w=
+github.com/evanw/esbuild v0.28.2/go.mod h1:D2vIQZqV/vIf/VRHtViaUtViZmG7o+kKmlBfVQuRi48=
 github.com/fatih/color v1.16.0 h1:zmkK9Ngbjj+K0yRhTVONQh1p/HknKYSlNT+vZCzyokM=
 github.com/fatih/color v1.16.0/go.mod h1:fL2Sau1YI5c0pdGEVCbKQbLXB6edEj1ZgiY4NijnWvE=
 github.com/felixge/fgprof v0.9.5 h1:8+vR6yu2vvSKn08urWyEuxx75NWPEvybbkBirEpsbVY=
@@ -380,6 +382,7 @@ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5h
 golang.org/x/sys v0.0.0-20190916202348-b4ddaad3f8a3/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
 golang.org/x/sys v0.0.0-20201204225414-ed752295db88/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
 golang.org/x/sys v0.0.0-20220310020820-b874c991c1a5/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
