@@ -9,6 +9,30 @@ include bin/build/make/codex.mak
 github-source:
 	@./scripts/github-source
 
+# Run database listing features.
+features-list:
+	@$(MAKE) features tags="@list"
+
+# Run migration status features.
+features-status:
+	@$(MAKE) features tags="@status"
+
+# Run migration planning features.
+features-plan:
+	@$(MAKE) features tags="@plan"
+
+# Run pending migration application features.
+features-apply:
+	@$(MAKE) features tags="@apply"
+
+# Run explicit-version migration features, including the GitHub source fixture.
+features-migrate:
+	@$(MAKE) features tags="@migrate"
+
+# Run configuration, authentication, and observability features.
+features-service:
+	@$(MAKE) features tags="not (@list or @status or @plan or @apply or @migrate)"
+
 # Run HTTP-tagged Cucumber features.
 features-http:
 	@$(MAKE) features tags="@http"

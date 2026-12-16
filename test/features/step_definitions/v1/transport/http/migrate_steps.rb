@@ -1,7 +1,15 @@
 # frozen_string_literal: true
 
+Given('the {word} database is at migration version {int} with HTTP') do |database, version|
+  response = request_with_http(database, version)
+
+  expect(response.code).to eq(200)
+  expect(JSON.parse(response.body).fetch('migration').fetch('version')).to eq(version)
+end
+
 When('I request to migrate with HTTP:') do |table|
-  @response = request_with_http(table)
+  rows = table.rows_hash
+  @response = request_with_http(rows['database'], rows['version'].to_i)
 end
 
 Then('I should receive a successful migration from HTTP:') do |table|
@@ -31,8 +39,7 @@ Then('I should receive a timed out migration from HTTP') do
   )
 end
 
-def request_with_http(table)
-  rows = table.rows_hash
+def request_with_http(database, version)
   opts = Migrieren.http_options(
     headers: {
       user_agent: 'Migrieren-ruby-client/1.0 HTTP/1.0',
@@ -40,7 +47,7 @@ def request_with_http(table)
     }
   )
 
-  Migrieren::V1.server_http.migrate(rows['database'], rows['version'].to_i, opts)
+  Migrieren::V1.server_http.migrate(database, version, opts)
 rescue StandardError => e
   e
 end

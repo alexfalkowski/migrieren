@@ -19,8 +19,9 @@ vendoring or you change Go dependencies, run `make dep`. It refreshes
 The [quick start](README.md#-quick-start) covers startup with the checked-in
 config. The [development guide](docs/development.md) covers local test setup.
 `make features` builds with the `features` tag used by
-[main_test.go](main_test.go). Use `make -C test lint` for feature-harness Ruby
-linting.
+[main_test.go](main_test.go). Use the [operation and service feature targets](docs/development.md#-build-and-verification)
+to match the CircleCI feature groups. Use `make -C test lint` for feature-harness
+Ruby linting.
 
 ## Service and driver contracts
 

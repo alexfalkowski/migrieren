@@ -1,7 +1,15 @@
 # frozen_string_literal: true
 
+Given('the {word} database is at migration version {int} with gRPC') do |database, version|
+  response = request_with_grpc(database, version)
+
+  expect(response).to be_a(Migrieren::V1::MigrateResponse)
+  expect(response.migration.version).to eq(version)
+end
+
 When('I request to migrate with gRPC:') do |table|
-  @response = request_with_grpc(table)
+  rows = table.rows_hash
+  @response = request_with_grpc(rows['database'], rows['version'].to_i)
 end
 
 When('I cancel a migration with gRPC:') do |table|
@@ -32,17 +40,9 @@ Then('I should receive a canceled migration from gRPC') do
   expect(@response).to be_a(GRPC::Cancelled)
 end
 
-Then('I should receive bounded migration logs from gRPC') do
-  logs = @response.migration.logs
-
-  expect(logs.length).to be <= 100
-  expect(logs.first).to start_with('migration logs truncated')
-end
-
-def request_with_grpc(table)
-  rows = table.rows_hash
-  deadline = Time.now + 1 if rows['database'] == 'timeout'
-  request = Migrieren::V1::MigrateRequest.new(database: rows['database'], version: rows['version'].to_i)
+def request_with_grpc(database, version)
+  deadline = Time.now + 1 if database == 'timeout'
+  request = Migrieren::V1::MigrateRequest.new(database:, version:)
 
   Migrieren::V1.server_grpc.migrate(request, Migrieren.grpc_options(deadline:))
 rescue StandardError => e

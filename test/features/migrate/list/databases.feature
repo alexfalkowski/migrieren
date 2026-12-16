@@ -1,10 +1,9 @@
-@startup @grpc
-Feature: gRPC list API
-  These endpoints allow users to list configured databases.
+@startup @list
+Feature: List configured migration targets
 
-  Scenario: List configured databases
-    When I request configured databases with gRPC
-    Then I should receive configured databases from gRPC:
+  Scenario Outline: List logical database names in configuration order
+    When I request configured databases with <transport>
+    Then I should receive configured databases from <transport>:
       | database                        |
       | postgres                        |
       | invalid_source                  |
@@ -18,3 +17,13 @@ Feature: gRPC list API
       | github                          |
       | timeout                         |
       | logs                            |
+
+    @http
+    Examples: HTTP
+      | transport |
+      | HTTP      |
+
+    @grpc
+    Examples: gRPC
+      | transport |
+      | gRPC      |

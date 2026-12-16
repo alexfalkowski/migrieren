@@ -18,10 +18,12 @@ upstream behavior changes when there is current evidence.
 
 ## CI coverage
 
-The HTTP and gRPC feature jobs stage raw Go coverage profiles in the `http`
-and `grpc` partitions of the CircleCI workspace. After both feature jobs
-and the benchmark job succeed, the coverage job restores those profiles, runs
-`make coverage`, and sends the merged report to Codecov.
+CircleCI runs a feature job for each migration operation and one for
+configuration, authentication, and observability. Each job runs the group's
+Make target and stages raw Go coverage profiles in its own workspace partition.
+After all feature groups and the benchmark job succeed, the coverage job
+restores those profiles, runs `make coverage`, and sends the merged report to
+Codecov.
 
 Benchmarks run against the release binary, which has no coverage
 instrumentation. Each feature and benchmark job stores its own test reports.

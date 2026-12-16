@@ -6,7 +6,7 @@ end
 
 Then('I should receive configured databases from gRPC:') do |table|
   expect(@response.meta.length).to be > 0
-  expect(@response.databases.map(&:name)).to eq(table.hashes.map { |row| row['database'] })
+  expect(@response.databases.map(&:to_h)).to eq(table.hashes.map { |row| { name: row.fetch('database') } })
 end
 
 def request_databases_with_grpc
