@@ -10,7 +10,7 @@ Then('I should receive configured databases from HTTP:') do |table|
   resp = JSON.parse(@response.body)
 
   expect(resp['meta'].length).to be > 0
-  expect(resp['databases'].map { |database| database['name'] }).to eq(table.hashes.map { |row| row['database'] })
+  expect(resp['databases']).to eq(table.hashes.map { |row| { 'name' => row.fetch('database') } })
 end
 
 def request_databases_with_http

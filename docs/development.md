@@ -22,9 +22,13 @@ Run `make help` from the repository root to see the available targets.
 - `make build` builds the release binary. `make build-test` builds a test
   binary with the `features` build tag and coverage instrumentation.
 - `make specs` runs Go tests with `gotestsum`, `-race`, and vendored dependencies.
-- `make features` builds the test binary and runs Cucumber in `test/`. Run
-  `make features-http` or `make features-grpc` for the same partitions used
-  in [CircleCI](../.circleci/config.yml).
+- `make features` builds the test binary and runs Cucumber in `test/`. Use
+  `make features-list`, `make features-status`, `make features-plan`,
+  `make features-apply`, or `make features-migrate` to run an operation across
+  HTTP and gRPC. Run `make features-service` for configuration, authentication,
+  and observability. [CircleCI](../.circleci/config.yml) runs these same groups.
+  Use `make features-http` or `make features-grpc` for transport-focused runs.
+  The gRPC target also includes the configuration scenarios.
 - `make benchmarks` builds the release binary and runs the benchmark-tagged
   Ruby harness.
 - `make lint` checks Go, Ruby, and protobuf definitions. `make format` formats
@@ -65,9 +69,11 @@ feature harness exposes it to the service through the proxy on `localhost:5433`.
 
 The default feature suite exercises the [GitHub source driver](migration-drivers.md#-github-migration-sources)
 against a remote fixture. Run `make github-source` from the repository root
-before running `make features`. The target reads `MIGRIEREN_GITHUB_TOKEN`
-and writes the credential-bearing source URL to the ignored `test/secrets/github`
-file. CircleCI runs this setup before both feature partitions.
+before running `make features`, `make features-migrate`, or another command
+that selects the `@github` scenarios. The target reads `MIGRIEREN_GITHUB_TOKEN`
+and writes the credential-bearing source URL to the ignored
+`test/secrets/github` file. CircleCI runs this setup in the explicit-version
+migration job.
 
 ## 🧬 Protobuf workflow
 

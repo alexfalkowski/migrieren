@@ -93,39 +93,29 @@ jobs:
           paths:
             - ~/.cache/go-build
     resource_class: arm.large
-  features-http:
+  features:
+    parameters:
+      group:
+        type: string
     executor: go-with-postgres-mimir
     working_directory: ~/migrieren
     steps:
       - prepare-service
-      - run: make github-source
-      - run: make features-http
+      - when:
+          condition:
+            equal: [migrate, << parameters.group >>]
+          steps:
+            - run: make github-source
+      - run: make features-<< parameters.group >>
       - store_test_results:
           path: test/reports
       - store_artifacts:
           path: test/reports
-      - run: make cov-stage partition=http
+      - run: make cov-stage partition=<< parameters.group >>
       - persist_to_workspace:
           root: /tmp/migrieren-reports
           paths:
-            - http
-    resource_class: arm.large
-  features-grpc:
-    executor: go-with-postgres-mimir
-    working_directory: ~/migrieren
-    steps:
-      - prepare-service
-      - run: make github-source
-      - run: make features-grpc
-      - store_test_results:
-          path: test/reports
-      - store_artifacts:
-          path: test/reports
-      - run: make cov-stage partition=grpc
-      - persist_to_workspace:
-          root: /tmp/migrieren-reports
-          paths:
-            - grpc
+            - << parameters.group >>
     resource_class: arm.large
   benchmarks:
     executor: go-with-postgres-mimir
@@ -262,10 +252,18 @@ workflows:
     max_auto_reruns: 3
     jobs:
       - build-service
-      - features-http:
-          requires:
-            - build-service
-      - features-grpc:
+      - features:
+          name: features-<< matrix.group >>
+          matrix:
+            alias: feature-groups
+            parameters:
+              group:
+                - list
+                - status
+                - plan
+                - apply
+                - migrate
+                - service
           requires:
             - build-service
       - benchmarks:
@@ -273,8 +271,7 @@ workflows:
             - build-service
       - coverage:
           requires:
-            - features-http
-            - features-grpc
+            - feature-groups
             - benchmarks
       - test-docker-amd64:
           filters:
@@ -327,8 +324,7 @@ workflows:
           requires:
             - coverage
             - sync
-            - features-http
-            - features-grpc
+            - feature-groups
             - benchmarks
             - test-docker-amd64
             - test-docker-arm64
