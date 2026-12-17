@@ -37,7 +37,7 @@ executors:
   go-with-postgres-mimir:
     docker:
       - image: alexfalkowski/go:5.37
-      - image: postgres:18-trixie
+      - image: postgres:19-trixie
         environment:
           POSTGRES_DB: test
           POSTGRES_USER: test
