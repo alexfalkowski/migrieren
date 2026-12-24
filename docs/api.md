@@ -267,9 +267,12 @@ http_authorization '/migrieren.v1.Service/ListDatabases' |
 
 Transport behavior is intentionally simple:
 
-- Missing or invalid credentials when token verification is enabled:
+- Malformed authorization header or metadata, such as an unsupported scheme:
+  - gRPC: `InvalidArgument`
+  - HTTP: `400`
+- Missing or invalid bearer token when token verification is enabled:
   - gRPC: `Unauthenticated`
-  - HTTP: `401`
+  - HTTP: `401` with `WWW-Authenticate: Bearer`
 - Authenticated subject denied by the access policy:
   - gRPC: `PermissionDenied`
   - HTTP: `403`

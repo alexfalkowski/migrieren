@@ -76,26 +76,32 @@ pgx5://test:test@localhost:5433/test?sslmode=disable&x-migrations-table=migriere
 
 ### 🔐 Authentication and access control
 
-Migrieren can require an authenticated, authorized caller on both the gRPC API
-and the HTTP façade. This reuses the shared `go-service` transport wiring:
+To enable token verification, set `transport.http.token.kind` or
+`transport.grpc.token.kind` to `jwt`, `paseto`, or `opaque`. Configure each
+transport independently and supply the matching settings under its `token`
+block. All Migrieren RPCs inherit their transport's default.
+Send `Authorization: Bearer <token>` over HTTP or `authorization: Bearer <token>`
+in gRPC metadata. Health probes and metrics remain exempt.
 
-- `transport.<http|grpc>.token` enables server-side token verification. The
-  supported kinds are `jwt`, `paseto`, and `ssh`. When present, application RPCs
-  require a valid `Authorization: Bearer <token>` value; the operation routes
-  (`/migrieren/livez`, `/migrieren/readyz`, `/migrieren/healthz`, metrics, and
-  the gRPC health service) are always exempt.
-- `transport.access` enables a Casbin authorization policy that is enforced
-  after verification. The policy subject is the verified token subject, the
-  object is the transport-scoped method, and the action is `invoke`.
+JWT and PASETO tokens must include the requested operation in their audience.
+Use the following values for `Status` and substitute the method name for other RPCs.
 
-The verification audience is bound to the request so a token cannot be replayed
-against another endpoint:
+| Transport | Token audience | Casbin object |
+| --- | --- | --- |
+| HTTP | `POST /migrieren.v1.Service/Status` | `http:POST /migrieren.v1.Service/Status` |
+| gRPC | `/migrieren.v1.Service/Status` | `grpc:/migrieren.v1.Service/Status` |
 
-- HTTP audience is `"POST <path>"`, for example `POST /migrieren.v1.Service/Status`.
-- gRPC audience is the full method, for example `/migrieren.v1.Service/Status`.
+Opaque tokens are scoped to the service and have no per-request audience. Each
+`token.opaque` block requires its own `tokens` list, even when another kind is
+the default. An empty list rejects all opaque tokens. Use the registered
+subject in the access policy to restrict which methods a caller can invoke.
 
-The transport-scoped access objects are prefixed by transport, for example
-`http:POST /migrieren.v1.Service/Status` and `grpc:/migrieren.v1.Service/Status`.
+Configure `transport.access` with a Casbin model and policy. This enables access
+checks on both transports, so configure token verification on each one you use.
+Grant the verified subject the `invoke` action separately for each transport and method.
+Token-protected HTTP requests return `403` without a matching grant, including
+when the policy is absent. With gRPC token verification enabled, a valid token
+is sufficient unless you configure `transport.access`.
 
 The checked-in test config wires the `jwt` kind on both transports. A JWT's
 `kid` selects its trusted public key and its `sub` is the verified subject that
