@@ -1,7 +1,7 @@
 package migrate
 
 import (
-	"github.com/alexfalkowski/go-service/v3/errors"
+	"github.com/alexfalkowski/go-service/v4/errors"
 	"github.com/alexfalkowski/migrieren/v2/internal/api/migrate"
 )
 

@@ -73,7 +73,6 @@ transport:
   http:
     address: tcp://:11000
     token:
-      kind: jwt
       jwt:
         iss: migrieren
         key: migrieren
@@ -89,7 +88,6 @@ transport:
   grpc:
     address: tcp://:12000
     token:
-      kind: jwt
       jwt:
         iss: migrieren
         key: migrieren

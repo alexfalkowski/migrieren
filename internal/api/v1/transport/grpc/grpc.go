@@ -1,18 +1,20 @@
 package grpc
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/net/grpc"
-	"github.com/alexfalkowski/go-service/v3/net/grpc/codes"
-	"github.com/alexfalkowski/go-service/v3/net/grpc/meta"
-	"github.com/alexfalkowski/go-service/v3/net/grpc/status"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/net/grpc"
+	"github.com/alexfalkowski/go-service/v4/net/grpc/codes"
+	"github.com/alexfalkowski/go-service/v4/net/grpc/meta"
+	"github.com/alexfalkowski/go-service/v4/net/grpc/status"
+	"github.com/alexfalkowski/go-service/v4/transport/auth"
 	v1 "github.com/alexfalkowski/migrieren/v2/api/migrieren/v1"
 	"github.com/alexfalkowski/migrieren/v2/internal/api/v1/migrate"
 	"github.com/alexfalkowski/migrieren/v2/internal/diagnostics"
 )
 
 // Register registers server as the migrieren.v1 gRPC service implementation.
-func Register(registrar grpc.ServiceRegistrar, server *Server) {
+func Register(policy *grpc.MethodPolicy, registrar grpc.ServiceRegistrar, server *Server) {
+	policy.SetServiceAuth(&v1.Service_ServiceDesc, auth.JWT)
 	v1.RegisterServiceServer(registrar, server)
 }
 

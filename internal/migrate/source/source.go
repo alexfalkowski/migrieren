@@ -3,8 +3,8 @@ package source
 import (
 	"os"
 
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/errors"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/errors"
 	_ "github.com/alexfalkowski/migrieren/v2/internal/migrate/source/github"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate/url"
 	"github.com/golang-migrate/migrate/v4/source"

@@ -2,10 +2,10 @@ package checker
 
 import (
 	"github.com/alexfalkowski/go-health/v2/checker"
-	"github.com/alexfalkowski/go-service/v3/bytes"
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/os"
-	"github.com/alexfalkowski/go-service/v3/time"
+	"github.com/alexfalkowski/go-service/v4/bytes"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/os"
+	"github.com/alexfalkowski/go-service/v4/time"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate/source"
 )
