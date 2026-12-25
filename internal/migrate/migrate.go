@@ -1,9 +1,9 @@
 package migrate
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/errors"
-	"github.com/alexfalkowski/go-service/v3/meta"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/errors"
+	"github.com/alexfalkowski/go-service/v4/meta"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate/database"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate/source"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate/telemetry/logger"

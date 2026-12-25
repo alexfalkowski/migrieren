@@ -1,8 +1,8 @@
 package migrate
 
 import (
-	"github.com/alexfalkowski/go-service/v3/bytes"
-	"github.com/alexfalkowski/go-service/v3/context"
+	"github.com/alexfalkowski/go-service/v4/bytes"
+	"github.com/alexfalkowski/go-service/v4/context"
 	"github.com/alexfalkowski/migrieren/v2/internal/diagnostics"
 	"github.com/alexfalkowski/migrieren/v2/internal/migrate"
 )
