@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/alexfalkowski/go-health/v2 v2.45.0
-	github.com/alexfalkowski/go-service/v4 v4.3.0
+	github.com/alexfalkowski/go-service/v4 v4.4.0
 	github.com/alexfalkowski/go-signal/v2 v2.2.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/go-github/v89 v89.0.0
@@ -23,7 +23,7 @@ require (
 	github.com/KimMachineGun/automemlimit v1.0.2 // indirect
 	github.com/XSAM/otelsql v0.44.0 // indirect
 	github.com/aead/cmac v0.0.0-20160719120800-7af84192f0b1 // indirect
-	github.com/alexfalkowski/go-linux/v7 v7.22.0 // indirect
+	github.com/alexfalkowski/go-linux/v7 v7.24.0 // indirect
 	github.com/alexfalkowski/go-sync v1.40.0 // indirect
 	github.com/arl/statsviz v0.8.2 // indirect
 	github.com/avfs/avfs v0.35.0 // indirect
@@ -33,7 +33,7 @@ require (
 	github.com/bmatcuk/doublestar/v4 v4.10.7 // indirect
 	github.com/casbin/casbin/v2 v2.135.0 // indirect
 	github.com/casbin/govaluate v1.11.0 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.1 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/cloudevents/sdk-go/v2 v2.16.2 // indirect
 	github.com/cristalhq/acmd v0.12.0 // indirect
