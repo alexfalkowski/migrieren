@@ -14,7 +14,7 @@ commands:
     steps:
       - checkout-submodules
       - run: make source-key
-      - run: dockerize -wait tcp://localhost:5432 -wait tcp://localhost:9009 -timeout 1m
+      - run: dockerize -wait tcp://localhost:5432 -timeout 1m
       - restore_cache:
           name: restore go cache
           keys:
@@ -34,16 +34,35 @@ commands:
             - migrieren-go-build-cache-
 
 executors:
-  go-with-postgres-mimir:
+  go-with-postgres:
     docker:
-      - image: alexfalkowski/go:5.46
-      - image: postgres:19-trixie
+      - image: &go_image alexfalkowski/go:5.46
+      - &postgres
+        image: postgres:19-trixie
         environment:
           POSTGRES_DB: test
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
-      - image: grafana/mimir:latest
-        command: -server.http-listen-port=9009 -auth.multitenancy-enabled=false -ingester.ring.replication-factor=1
+  go-with-postgres-otel:
+    docker:
+      - image: *go_image
+      - *postgres
+      - image: otel/opentelemetry-collector
+        command: ["--config=env:OTEL_CONFIG"]
+        environment:
+          OTEL_CONFIG: |
+            receivers:
+              otlp:
+                protocols:
+                  grpc: {endpoint: "0.0.0.0:4317"}
+                  http: {endpoint: "0.0.0.0:4318"}
+            exporters:
+              nop: {}
+            service:
+              pipelines:
+                logs: {receivers: [otlp], exporters: [nop]}
+                metrics: {receivers: [otlp], exporters: [nop]}
+                traces: {receivers: [otlp], exporters: [nop]}
   release:
     docker:
       - image: alexfalkowski/release:8.71
@@ -56,7 +75,7 @@ executors:
 
 jobs:
   build-service:
-    executor: go-with-postgres-mimir
+    executor: go-with-postgres
     working_directory: ~/migrieren
     steps:
       - prepare-service
@@ -97,7 +116,7 @@ jobs:
     parameters:
       group:
         type: string
-    executor: go-with-postgres-mimir
+    executor: go-with-postgres-otel
     working_directory: ~/migrieren
     steps:
       - prepare-service
@@ -106,6 +125,7 @@ jobs:
             equal: [migrate, << parameters.group >>]
           steps:
             - run: make github-source
+      - run: dockerize -wait tcp://localhost:4318 -timeout 1m
       - run: make features-<< parameters.group >>
       - store_test_results:
           path: test/reports
@@ -118,10 +138,11 @@ jobs:
             - << parameters.group >>
     resource_class: arm.large
   benchmarks:
-    executor: go-with-postgres-mimir
+    executor: go-with-postgres-otel
     working_directory: ~/migrieren
     steps:
       - prepare-service
+      - run: dockerize -wait tcp://localhost:4318 -timeout 1m
       - run: make benchmarks
       - store_test_results:
           path: test/reports
