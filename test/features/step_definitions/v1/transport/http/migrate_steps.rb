@@ -25,8 +25,8 @@ Then('I should receive a successful migration from HTTP:') do |table|
   expect(migration['version']).to eq(rows['version'].to_i)
   expect(logs.length).to be >= 0
 
-  expect_postgres_migration(rows['version'].to_i) if rows['database'] == 'postgres'
-  expect_log_migration(rows['version'].to_i) if rows['database'] == 'logs'
+  expect(Migrieren.pg).to have_postgres_migration(rows['version'].to_i) if rows['database'] == 'postgres'
+  expect(Migrieren.pg.log_migration_version).to eq(rows['version'].to_i) if rows['database'] == 'logs'
 end
 
 Then('I should receive an invalid argument migration from HTTP') do
@@ -37,17 +37,4 @@ Then('I should receive a timed out migration from HTTP') do
   expect(@response).to be_a(Timeout::Error).or(
     have_attributes(cause: be_a(Net::ReadTimeout))
   )
-end
-
-def request_with_http(database, version)
-  opts = Migrieren.http_options(
-    headers: {
-      user_agent: 'Migrieren-ruby-client/1.0 HTTP/1.0',
-      content_type: :json, accept: :json
-    }
-  )
-
-  Migrieren::V1.server_http.migrate(database, version, opts)
-rescue StandardError => e
-  e
 end

@@ -76,34 +76,36 @@ pgx5://test:test@localhost:5433/test?sslmode=disable&x-migrations-table=migriere
 
 ### 🔐 Authentication and access control
 
-To enable token verification, set `transport.http.token.kind` or
-`transport.grpc.token.kind` to `jwt`, `paseto`, or `opaque`. Configure each
-transport independently and supply the matching settings under its `token`
-block. All Migrieren RPCs inherit their transport's default.
-Send `Authorization: Bearer <token>` over HTTP or `authorization: Bearer <token>`
-in gRPC metadata. Health probes and metrics remain exempt.
+Every Migrieren RPC requires a signed JWT and a matching permission. Configure the trusted issuer and public keys under `transport.http.token.jwt` and `transport.grpc.token.jwt` for the transports you serve. Health probes and metrics remain exempt.
 
-JWT and PASETO tokens must include the requested operation in their audience.
-Use the following values for `Status` and substitute the method name for other RPCs.
+Send `Authorization: Bearer <token>` over HTTP or `authorization: Bearer <token>` in gRPC metadata. The JWT header `kid` selects the public key. The audience must include the requested operation. For example, use `POST /migrieren.v1.Service/Status` for HTTP or `/migrieren.v1.Service/Status` for gRPC. Substitute the method name for other RPCs.
 
-| Transport | Token audience | Casbin object |
+go-service embeds a Casbin role-based access control (RBAC) model. HTTP and gRPC check the verified JWT subject (`sub`) against the same permissions in `transport.access.policy`.
+
+| Permission | Operations | Roles in the test policy |
 | --- | --- | --- |
-| HTTP | `POST /migrieren.v1.Service/Status` | `http:POST /migrieren.v1.Service/Status` |
-| gRPC | `/migrieren.v1.Service/Status` | `grpc:/migrieren.v1.Service/Status` |
+| `migrations:read` | `ListDatabases`, `Status`, `PlanMigrations` | Reader, deployer, admin |
+| `migrations:apply` | `ApplyMigrations` | Deployer, admin |
+| `migrations:migrate` | `Migrate` to an explicit version, including downgrades | Admin |
 
-Opaque tokens are scoped to the service and have no per-request audience. Each
-`token.opaque` block requires its own `tokens` list, even when another kind is
-the default. An empty list rejects all opaque tokens. Use the registered
-subject in the access policy to restrict which methods a caller can invoke.
+A `p` row grants a permission to a role or directly to a subject. A `g` row assigns a subject to a role or lets one role inherit another. In the [test policy](../test/secrets/access_policy), the deployer inherits read access and the admin inherits both read and apply access.
 
-Configure `transport.access` with a Casbin model and policy. This enables access
-checks on both transports, so configure token verification on each one you use.
-Grant the verified subject the `invoke` action separately for each transport and method.
-Token-protected HTTP requests return `403` without a matching grant, including
-when the policy is absent. With gRPC token verification enabled, a valid token
-is sufficient unless you configure `transport.access`.
+```csv
+p, role:reader, migrations:read
+p, role:deployer, migrations:apply
+p, role:admin, migrations:migrate
 
-The checked-in test config trusts the `migrieren` signing key on both transports. The JWT header `kid` selects the public key. Casbin checks the verified subject (`sub`), which defaults to `service:migrieren` in the feature harness.
+g, role:deployer, role:reader
+g, role:admin, role:deployer
+
+g, service:migrieren, role:admin
+g, service:ci, role:deployer
+g, user:alice, role:reader
+```
+
+Without a matching grant, including when `transport.access` is absent, a valid JWT yields HTTP `403` or gRPC `PermissionDenied`.
+
+**Upgrading to go-service v4.11.0** — Remove `transport.access.model` before startup. Replace each transport object and trailing `invoke` in the old policy with a permission from the table. Review the resulting access before deploying. Each permission covers both transports, and `migrations:read` grants all three read operations together. Restart the server to load the policy.
 
 When upgrading a go-service client to v4.10.0, update Casbin grants for clients that use the default `env.UserID`. The subject changes from `<name>` to `service:<name>`. A nonempty `SERVICE_USER_ID` overrides the entire subject. The issuer and key ID stay the same.
 
@@ -114,12 +116,10 @@ the access policy.
 ```yaml
 transport:
   access:
-    model: file:secrets/access_model
     policy: file:secrets/access_policy
   http:
     address: tcp://:11000
     token:
-      kind: jwt
       jwt:
         iss: migrieren
         key: migrieren
@@ -130,7 +130,6 @@ transport:
   grpc:
     address: tcp://:12000
     token:
-      kind: jwt
       jwt:
         iss: migrieren
         key: migrieren
@@ -140,7 +139,7 @@ transport:
             public: file:secrets/jwt_migrieren.pub
 ```
 
-The [test policy](../test/secrets/access_policy) grants `service:migrieren` permission to invoke every method on both transports. A trusted token for `guest` passes authentication but lacks an access grant. The harness also verifies that the untrusted `guest` key cannot impersonate `service:migrieren`.
+The default test subject `service:migrieren` has the admin role. A trusted token for `guest` passes authentication but lacks an access grant. The harness also verifies that the untrusted `guest` key cannot impersonate `service:migrieren`.
 
 The Ruby feature harness mints matching tokens with `nonnative`
 (`Migrieren.auth_token`) and attaches them automatically: an HTTP `post`

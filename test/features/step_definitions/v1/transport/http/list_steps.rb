@@ -12,14 +12,3 @@ Then('I should receive configured databases from HTTP:') do |table|
   expect(resp['meta'].length).to be > 0
   expect(resp['databases']).to eq(table.hashes.map { |row| { 'name' => row.fetch('database') } })
 end
-
-def request_databases_with_http
-  opts = Migrieren.http_options(
-    headers: {
-      user_agent: 'Migrieren-ruby-client/1.0 HTTP/1.0',
-      content_type: :json, accept: :json
-    }
-  )
-
-  Migrieren::V1.server_http.list_databases(opts)
-end
