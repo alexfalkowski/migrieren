@@ -37,9 +37,17 @@ dedicated design covering safeguards, auditability, documentation, and tests.
 
 `server` is the only command Migrieren registers. The framework provides help
 and version support. Remote execution and inspection use the gRPC API or HTTP
-RPC façade. Deployments can enable token verification and Casbin authorization
-on these transports. The upstream `golang-migrate` CLI covers local one-shot
+RPC façade. Both transports require a verified JWT and a matching migration
+permission. The upstream `golang-migrate` CLI covers local one-shot
 execution, including deploy jobs. Revisit a Migrieren batch or client
 subcommand only if the owner asks for a second entry point.
 
 [CLI wiring](../../../main.go) · [Service usage](../../../README.md)
+
+## Migration permissions
+
+HTTP and gRPC share three permissions. `migrations:read` covers database discovery, status and planning. `migrations:apply` allows applying pending migrations. Keep `migrations:migrate` separate because an explicit target version can downgrade the database.
+
+The test policy gives readers read access. Deployers inherit that access and can apply pending migrations. Admins inherit deployer access and can choose a target version.
+
+[Access control](../../operations.md#-authentication-and-access-control) · [Test policy](../../../test/secrets/access_policy)

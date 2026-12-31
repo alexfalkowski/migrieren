@@ -14,7 +14,14 @@ import (
 
 // Register registers server as the migrieren.v1 gRPC service implementation.
 func Register(policy *grpc.MethodPolicy, registrar grpc.ServiceRegistrar, server *Server) {
+	// Deny new methods until they have an explicit permission.
 	policy.SetServiceAuth(&v1.Service_ServiceDesc, auth.JWT)
+	policy.SetAuth(v1.Service_Migrate_FullMethodName, auth.JWT, migrate.PermissionMigrate)
+	policy.SetAuth(v1.Service_ApplyMigrations_FullMethodName, auth.JWT, migrate.PermissionApply)
+	policy.SetAuth(v1.Service_PlanMigrations_FullMethodName, auth.JWT, migrate.PermissionRead)
+	policy.SetAuth(v1.Service_Status_FullMethodName, auth.JWT, migrate.PermissionRead)
+	policy.SetAuth(v1.Service_ListDatabases_FullMethodName, auth.JWT, migrate.PermissionRead)
+
 	v1.RegisterServiceServer(registrar, server)
 }
 

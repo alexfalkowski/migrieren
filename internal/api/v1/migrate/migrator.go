@@ -2,6 +2,15 @@ package migrate
 
 import "github.com/alexfalkowski/migrieren/v2/internal/api/migrate"
 
+// PermissionRead allows listing databases, inspecting status and planning migrations.
+const PermissionRead = "migrations:read"
+
+// PermissionApply allows applying pending migrations.
+const PermissionApply = "migrations:apply"
+
+// PermissionMigrate allows choosing a target version, including a downgrade.
+const PermissionMigrate = "migrations:migrate"
+
 // NewMigrator constructs a v1 migration service.
 //
 // Dependencies:

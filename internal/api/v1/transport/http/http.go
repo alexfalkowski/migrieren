@@ -13,11 +13,11 @@ import (
 
 // Register exposes the v1 service methods through the HTTP RPC facade.
 func Register(server *Server) {
-	server.Route(v1.Service_Migrate_FullMethodName, server.Migrate, http.WithRouteAuth(auth.JWT))
-	server.Route(v1.Service_ApplyMigrations_FullMethodName, server.ApplyMigrations, http.WithRouteAuth(auth.JWT))
-	server.Route(v1.Service_PlanMigrations_FullMethodName, server.PlanMigrations, http.WithRouteAuth(auth.JWT))
-	server.Route(v1.Service_Status_FullMethodName, server.Status, http.WithRouteAuth(auth.JWT))
-	server.Route(v1.Service_ListDatabases_FullMethodName, server.ListDatabases, http.WithRouteAuth(auth.JWT))
+	server.Route(v1.Service_Migrate_FullMethodName, server.Migrate, http.WithRouteAuth(auth.JWT, migrate.PermissionMigrate))
+	server.Route(v1.Service_ApplyMigrations_FullMethodName, server.ApplyMigrations, http.WithRouteAuth(auth.JWT, migrate.PermissionApply))
+	server.Route(v1.Service_PlanMigrations_FullMethodName, server.PlanMigrations, http.WithRouteAuth(auth.JWT, migrate.PermissionRead))
+	server.Route(v1.Service_Status_FullMethodName, server.Status, http.WithRouteAuth(auth.JWT, migrate.PermissionRead))
+	server.Route(v1.Service_ListDatabases_FullMethodName, server.ListDatabases, http.WithRouteAuth(auth.JWT, migrate.PermissionRead))
 }
 
 // NewServer constructs an HTTP RPC transport adapter around service.

@@ -193,12 +193,7 @@ The HTTP RPC façade exposes the same methods.
 - `POST /migrieren.v1.Service/Status`
 - `POST /migrieren.v1.Service/ListDatabases`
 
-The examples use the `http_authorization` helper defined in the
-[README quick start](../README.md#-quick-start). Run them from `test/` when
-using the checked-in config. For a server without token verification and
-access control, call `curl` directly and omit `--header @-`. See the
-[server authentication guide](operations.md#-authentication-and-access-control)
-for token audiences and access policies.
+The examples use the `http_authorization` helper defined in the [README quick start](../README.md#-quick-start). Run them from `test/` when using the checked-in config. Each request requires a JWT for the route and the corresponding migration permission. See the [server authentication guide](operations.md#-authentication-and-access-control) for token audiences and permissions.
 
 Example:
 
@@ -270,7 +265,7 @@ Transport behavior is intentionally simple:
 - Malformed authorization header or metadata, such as an unsupported scheme:
   - gRPC: `InvalidArgument`
   - HTTP: `400`
-- Missing or invalid bearer token when token verification is enabled:
+- Missing or invalid bearer token:
   - gRPC: `Unauthenticated`
   - HTTP: `401` with `WWW-Authenticate: Bearer`
 - Authenticated subject denied by the access policy:

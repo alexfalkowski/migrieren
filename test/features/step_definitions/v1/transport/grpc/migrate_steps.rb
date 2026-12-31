@@ -24,8 +24,8 @@ Then('I should receive a successful migration from gRPC:') do |table|
   expect(@response.migration.version).to eq(rows['version'].to_i)
   expect(@response.migration.logs.length).to be >= 0
 
-  expect_postgres_migration(rows['version'].to_i) if rows['database'] == 'postgres'
-  expect_log_migration(rows['version'].to_i) if rows['database'] == 'logs'
+  expect(Migrieren.pg).to have_postgres_migration(rows['version'].to_i) if rows['database'] == 'postgres'
+  expect(Migrieren.pg.log_migration_version).to eq(rows['version'].to_i) if rows['database'] == 'logs'
 end
 
 Then('I should receive an invalid argument migration from gRPC') do
@@ -38,43 +38,4 @@ end
 
 Then('I should receive a canceled migration from gRPC') do
   expect(@response).to be_a(GRPC::Cancelled)
-end
-
-def request_with_grpc(database, version)
-  deadline = Time.now + 1 if database == 'timeout'
-  request = Migrieren::V1::MigrateRequest.new(database:, version:)
-
-  Migrieren::V1.server_grpc.migrate(request, Migrieren.grpc_options(deadline:))
-rescue StandardError => e
-  e
-end
-
-def cancel_with_grpc(table)
-  rows = table.rows_hash
-  request = Migrieren::V1::MigrateRequest.new(database: rows['database'], version: rows['version'].to_i)
-  operation = grpc_migrate_operation(request)
-  thread = execute_grpc_operation(operation)
-
-  sleep 0.2
-  operation.cancel
-  thread.value
-end
-
-def grpc_migrate_operation(request)
-  Migrieren::V1.server_grpc.request_response(
-    '/migrieren.v1.Service/Migrate',
-    request,
-    Migrieren::V1::MigrateRequest.method(:encode),
-    Migrieren::V1::MigrateResponse.method(:decode),
-    **Migrieren.grpc_options,
-    return_op: true
-  )
-end
-
-def execute_grpc_operation(operation)
-  Thread.new do
-    operation.execute
-  rescue StandardError => e
-    e
-  end
 end
