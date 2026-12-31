@@ -19,7 +19,7 @@ When('I request configured databases with gRPC and an unauthorized token') do
 end
 
 When('I request configured databases with gRPC using an untrusted key and a privileged subject') do
-  @response = request_databases_with_grpc_authorization(Migrieren.grpc_authorization(AUTH_GRPC_METHOD, 'guest', subject: 'migrieren'))
+  @response = request_databases_with_grpc_authorization(Migrieren.grpc_authorization(AUTH_GRPC_METHOD, 'guest', subject: 'service:migrieren'))
 end
 
 Then('I should receive an authorized response from gRPC') do

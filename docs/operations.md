@@ -103,11 +103,9 @@ Token-protected HTTP requests return `403` without a matching grant, including
 when the policy is absent. With gRPC token verification enabled, a valid token
 is sufficient unless you configure `transport.access`.
 
-The checked-in test config wires the `jwt` kind on both transports. A JWT's
-`kid` selects its trusted public key and its `sub` is the verified subject that
-the policy is evaluated against. The test config trusts the `migrieren` signing
-key. The feature harness issues tokens with either the `migrieren` or `guest`
-subject.
+The checked-in test config trusts the `migrieren` signing key on both transports. The JWT header `kid` selects the public key. Casbin checks the verified subject (`sub`), which defaults to `service:migrieren` in the feature harness.
+
+When upgrading a go-service client to v4.10.0, update Casbin grants for clients that use the default `env.UserID`. The subject changes from `<name>` to `service:<name>`. A nonempty `SERVICE_USER_ID` overrides the entire subject. The issuer and key ID stay the same.
 
 Each configured public key represents a trusted issuer that can assert any
 subject. Configure only issuer-controlled keys and grant permissions through
@@ -142,11 +140,7 @@ transport:
             public: file:secrets/jwt_migrieren.pub
 ```
 
-The `secrets/access_policy` file grants the `migrieren` subject `invoke` on every
-method for both transports. A JWT issued by the trusted signer with a `guest`
-subject authenticates yet is denied because that subject is absent from the
-policy. The harness also verifies that a token from its untrusted `guest` key
-cannot impersonate the privileged subject.
+The [test policy](../test/secrets/access_policy) grants `service:migrieren` permission to invoke every method on both transports. A trusted token for `guest` passes authentication but lacks an access grant. The harness also verifies that the untrusted `guest` key cannot impersonate `service:migrieren`.
 
 The Ruby feature harness mints matching tokens with `nonnative`
 (`Migrieren.auth_token`) and attaches them automatically: an HTTP `post`

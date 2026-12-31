@@ -166,9 +166,9 @@ module Migrieren
     #
     # @param path [String] the HTTP RPC path, for example `/migrieren.v1.Service/Status`
     # @param key [String] the signing key id (see {auth_token})
-    # @param subject [String] the JWT subject to authorize
+    # @param subject [String] the JWT subject, defaulting to `service:<key>`
     # @return [String] an Authorization header value such as `"Bearer <token>"`
-    def http_authorization(path, key = 'migrieren', subject: key)
+    def http_authorization(path, key = 'migrieren', subject: "service:#{key}")
       Nonnative::Header.auth_bearer(auth_token(key).generate(aud: Nonnative::Token.http_audience('POST', path), sub: subject))[:authorization]
     end
 
@@ -180,19 +180,19 @@ module Migrieren
     #
     # @param full_method [String] the gRPC full method, for example `/migrieren.v1.Service/Status`
     # @param key [String] the signing key id (see {auth_token})
-    # @param subject [String] the JWT subject to authorize
+    # @param subject [String] the JWT subject, defaulting to `service:<key>`
     # @return [String] an Authorization metadata value such as `"Bearer <token>"`
-    def grpc_authorization(full_method, key = 'migrieren', subject: key)
+    def grpc_authorization(full_method, key = 'migrieren', subject: "service:#{key}")
       "Bearer #{auth_token(key).generate(aud: Nonnative::Token.grpc_audience(full_method.to_s), sub: subject)}"
     end
 
     ##
     # Returns HTTP request options with a route-scoped Authorization header.
     #
-    # This is the default authentication path used by {Migrieren::V1::HTTP}: it
-    # mints a `migrieren` token bound to `"POST <path>"` unless the caller already
-    # set an `:authorization` header. Scenarios exercising rejection pass an
-    # explicit header (empty, malformed, or guest-subject) to opt out.
+    # {Migrieren::V1::HTTP} mints a token for `service:migrieren` bound to
+    # `"POST <path>"` unless the caller already set an `:authorization` header.
+    # Rejection scenarios supply an empty header, a malformed token, or a
+    # token for an unauthorized subject.
     #
     # @param path [String] the HTTP RPC path being called
     # @param opts [Hash] request options passed to `Nonnative::HTTPClient#post`
