@@ -33,8 +33,8 @@ instrumentation. Each feature and benchmark job stores its own test reports.
 
 ## CI auxiliary services
 
-CircleCI owns the auxiliary Mimir service used by `build-service`. Revisit
-that choice when there is an observed failure or incompatibility.
+CircleCI runs the OpenTelemetry Collector alongside PostgreSQL in feature
+and benchmark jobs. It accepts OTLP traces on port 4318 and discards them.
 
 [CircleCI configuration](../../../.circleci/config.yml)
 
