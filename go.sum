@@ -24,8 +24,8 @@ github.com/alexfalkowski/go-health/v2 v2.45.1 h1:yShT8uiE5vGBM4H9BHCRD0edeq5t6za
 github.com/alexfalkowski/go-health/v2 v2.45.1/go.mod h1:kRgp01Wkn58nAAiOeb8GZwDBenhr+0/GVzeigexJOUk=
 github.com/alexfalkowski/go-linux/v7 v7.24.0 h1:ekkxkW29yPfzF+4PUsvw0qoU2ytKGz5tTwVW3V3Lnro=
 github.com/alexfalkowski/go-linux/v7 v7.24.0/go.mod h1:H5XSbtBHs9tze2/A1E2aNu/32XDz/gUHkNfkqG75ClE=
-github.com/alexfalkowski/go-service/v4 v4.11.0 h1:Jaimw9AZbpG0y1z+bV3IkUHnKfYrm6BKrbhQLH4eVk4=
-github.com/alexfalkowski/go-service/v4 v4.11.0/go.mod h1:bS7FTq4bLbHi88MgwrZZ/eq/ZrRLNJb0wxsyJq5l/DU=
+github.com/alexfalkowski/go-service/v4 v4.13.0 h1:L67xyHMh/X7/fnkoSujFEjdnM9LAH4yfdaJcqzQhfzM=
+github.com/alexfalkowski/go-service/v4 v4.13.0/go.mod h1:bS7FTq4bLbHi88MgwrZZ/eq/ZrRLNJb0wxsyJq5l/DU=
 github.com/alexfalkowski/go-signal/v2 v2.2.0 h1:Gs6IkmH7MHjkAJJys33Ij65sT+cQSO5KfH6oPsNDBkk=
 github.com/alexfalkowski/go-signal/v2 v2.2.0/go.mod h1:RzBK9R1MKW2V8rZbvhLc4Gc3Xu98TqQAK3iyBdPMM3k=
 github.com/alexfalkowski/go-sync v1.40.0 h1:zK3szdVQrw+eXMRREzPRKvUtNnZFEroSaZLvpRje5So=
