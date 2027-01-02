@@ -36,7 +36,7 @@ commands:
 executors:
   go-with-postgres:
     docker:
-      - image: &go_image alexfalkowski/go:5.46
+      - image: &go_image alexfalkowski/go:5.49
       - &postgres
         image: postgres:19-trixie
         environment:
@@ -65,13 +65,13 @@ executors:
                 traces: {receivers: [otlp], exporters: [nop]}
   release:
     docker:
-      - image: alexfalkowski/release:8.71
+      - image: alexfalkowski/release:8.72
   alpine:
     docker:
       - image: alpine:latest
   go:
     docker:
-      - image: alexfalkowski/go:5.46
+      - image: alexfalkowski/go:5.49
 
 jobs:
   build-service:
