@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/alexfalkowski/go-health/v2 v2.45.1
-	github.com/alexfalkowski/go-service/v4 v4.14.0
+	github.com/alexfalkowski/go-service/v4 v4.15.0
 	github.com/alexfalkowski/go-signal/v2 v2.2.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/google/go-github/v89 v89.0.0
@@ -94,8 +94,8 @@ require (
 	github.com/rs/xid v1.6.0 // indirect
 	github.com/secure-io/siv-go v0.0.0-20180922214919-5ff40651e2c4 // indirect
 	github.com/segmentio/ksuid v1.0.4 // indirect
-	github.com/sethvargo/go-limiter v1.2.0 // indirect
-	github.com/sethvargo/go-retry v0.7.0 // indirect
+	github.com/sethvargo/go-limiter v1.3.0 // indirect
+	github.com/sethvargo/go-retry v0.8.0 // indirect
 	github.com/shirou/gopsutil/v4 v4.26.12 // indirect
 	github.com/sony/gobreaker v1.0.0 // indirect
 	github.com/spf13/cast v1.11.0 // indirect
